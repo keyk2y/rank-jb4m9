@@ -64,6 +64,7 @@ main{padding:20px 0 calc(40px + env(safe-area-inset-bottom,0px))}
 .inst ol li{display:flex;align-items:center;gap:8px}
 .inst ol i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:800}
 .inst ol svg{width:18px;height:18px;vertical-align:-3px;color:var(--dn)}
+.inst ol small{display:block;font-size:12px;color:var(--soft)}
 .inst .ia{display:flex;gap:8px;margin-top:14px}
 .inst .later{flex:none;padding:0 18px;background:transparent;color:var(--soft);border:1px solid var(--line)}
 .inst .later:hover{background:var(--chip)}
@@ -179,10 +180,7 @@ main{padding:20px 0 calc(40px + env(safe-area-inset-bottom,0px))}
 <div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="vt" id="vt"></div><button class="x" id="vx" type="button" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button><div id="vbox"></div></div>
 <section class="inst" id="inst" aria-labelledby="inst-h" hidden>
   <div class="ih"><img src="icon-192.png" alt=""><div><h2 id="inst-h">족발신선생 순위 앱을 설치할까요?</h2><p id="inst-p">설치하면 홈 화면에서 바로 순위를 볼 수 있어요.</p></div></div>
-  <ol id="inst-ios" hidden>
-    <li><i>1</i><span>아래쪽 공유 버튼 <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg> 누르기</span></li>
-    <li><i>2</i><span><b>홈 화면에 추가</b> 누르기</span></li>
-  </ol>
+  <ol id="inst-ios" hidden></ol>
   <div class="ia"><button class="btn" type="button" id="inst-go">설치하기</button><button class="btn later" type="button" id="inst-no">나중에</button></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -391,29 +389,57 @@ const INAPP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(UA);
 const LATER = 'rank-inst-later';
 const snoozed = () => { try { return Date.now() - (+localStorage.getItem(LATER) || 0) < 3 * 864e5; } catch (e) { return false; } };
 let deferred = null;
-function showInst(ios){
-  if (STANDALONE || snoozed()) return;
-  $('#inst-ios').hidden = !ios;
-  $('#inst-p').textContent = ios ? '두 번만 누르면 홈 화면에 앱처럼 생겨요.' : '설치하면 홈 화면에서 바로 순위를 볼 수 있어요.';
-  $('#inst-go').textContent = ios ? '확인' : '설치하기';
+const SHARE_ICO = '<svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>';
+const step = (n, h) => `<li><i>${n}</i><span>${h}</span></li>`;
+// mode: 'android' 설치 버튼 / 'ios' 사파리·크롬 홈 화면에 추가 / 'inapp' 카톡 등 앱 안 브라우저 → 사파리·크롬으로 열기
+let mode = '';
+function showInst(m){
+  if (STANDALONE || (m !== 'inapp' && snoozed())) return;
+  mode = m;
+  const ol = $('#inst-ios');
+  if (m === 'android') {
+    ol.hidden = true;
+    $('#inst-h').textContent = '족발신선생 순위 앱을 설치할까요?';
+    $('#inst-p').textContent = '설치하면 홈 화면에서 바로 순위를 볼 수 있어요.';
+    $('#inst-go').textContent = '설치하기';
+  } else if (m === 'ios') {
+    ol.hidden = false;
+    $('#inst-h').textContent = '족발신선생 순위 앱을 설치할까요?';
+    $('#inst-p').textContent = '두 번만 누르면 홈 화면에 앱처럼 생겨요.';
+    ol.innerHTML = step(1, `공유 버튼 ${SHARE_ICO} 누르기 <small>(안 보이면 ⋯ 버튼 안에 있어요)</small>`) + step(2, '<b>홈 화면에 추가</b> 누르기 <small>(안 보이면 아래로 내려 보세요)</small>');
+    $('#inst-go').textContent = '확인';
+  } else {
+    ol.hidden = false;
+    const br = IOS ? 'Safari' : 'Chrome';
+    $('#inst-h').textContent = br + '로 열어 주세요';
+    $('#inst-p').textContent = '카카오톡 같은 앱 안에서는 설치가 안 돼요. ' + br + '로 열면 홈 화면에 설치할 수 있어요.';
+    ol.innerHTML = step(1, `화면 아래나 위의 <b>⋯</b> 또는 공유 버튼 ${SHARE_ICO} 누르기`) + step(2, IOS ? '<b>Safari로 열기</b> 누르기' : '<b>다른 브라우저로 열기</b> 누르기');
+    $('#inst-go').textContent = '주소 복사';
+  }
   const el = $('#inst'); el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
 }
 function hideInst(){ const el = $('#inst'); el.classList.remove('on'); setTimeout(() => { el.hidden = true; }, 450); }
 if (/KAKAOTALK/i.test(UA) && !STANDALONE) {
-  // 카톡 안에서 열면 설치가 안 돼요 → 폰 기본 브라우저로 다시 열어요
+  // 카톡 안에서 열면 설치가 안 돼요 → 폰 기본 브라우저로 다시 열어요 (안 넘어가면 아래 안내가 떠요)
   location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
 }
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; setTimeout(() => showInst(false), 1200); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!INAPP) setTimeout(() => showInst('android'), 1200); });
 addEventListener('appinstalled', () => { deferred = null; hideInst(); toast('설치했어요. 홈 화면에서 열어 보세요'); });
-if (IOS && !STANDALONE && !INAPP) setTimeout(() => showInst(true), 1500);
+if (!STANDALONE && INAPP && MOBILE) setTimeout(() => { if (document.visibilityState === 'visible') showInst('inapp'); }, 1800);
+else if (IOS && !STANDALONE) setTimeout(() => showInst('ios'), 1500);
 $('#inst-go').addEventListener('click', async () => {
+  if (mode === 'inapp') {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('주소를 복사했어요. ' + (IOS ? 'Safari' : 'Chrome') + ' 주소창에 붙여 넣어 주세요', 4000); }
+    catch (e) { toast('주소: ' + location.href.split('#')[0], 6000); }
+    return;
+  }
   if (!deferred) { hideInst(); return; }
   deferred.prompt();
   const r = await deferred.userChoice.catch(() => null);
   deferred = null; hideInst();
   if (!r || r.outcome !== 'accepted') { try { localStorage.setItem(LATER, Date.now()); } catch (e) {} }
 });
-$('#inst-no').addEventListener('click', () => { try { localStorage.setItem(LATER, Date.now()); } catch (e) {} hideInst(); });
+$('#inst-no').addEventListener('click', () => { if (mode !== 'inapp') { try { localStorage.setItem(LATER, Date.now()); } catch (e) {} } hideInst(); });
 
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
