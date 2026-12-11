@@ -1,6 +1,6 @@
 {
   "title": "족발신선생 순위 보고",
-  "updatedAt": "2026-12-10T09:36:00.940Z",
+  "updatedAt": "2026-12-11T05:56:48.098Z",
   "stores": [
     {
       "name": "족발신선생 영등포점",
@@ -17,11 +17,17 @@
       "keywords": [
         {
           "keyword": "영등포 고기집",
-          "total": 2680,
+          "total": 2720,
           "pc": 410,
-          "mo": 2270,
-          "count": 4282,
+          "mo": 2310,
+          "count": 4283,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "256위",
+              "rank": 256,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "267위",
@@ -111,22 +117,22 @@
               "raw": "248위",
               "rank": 248,
               "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "263위",
-              "rank": 263,
-              "over": false
             }
           ]
         },
         {
           "keyword": "영등포역 보쌈",
-          "total": 2580,
+          "total": 2280,
           "pc": 50,
-          "mo": 2530,
+          "mo": 2230,
           "count": 173,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "7위",
+              "rank": 7,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "7위",
@@ -216,22 +222,22 @@
               "raw": "7위",
               "rank": 7,
               "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "7위",
-              "rank": 7,
-              "over": false
             }
           ]
         },
         {
           "keyword": "영등포 보쌈",
-          "total": 630,
-          "pc": 120,
+          "total": 640,
+          "pc": 130,
           "mo": 510,
-          "count": 849,
+          "count": 844,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "30위",
+              "rank": 30,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "33위",
@@ -321,22 +327,22 @@
               "raw": "29위",
               "rank": 29,
               "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "29위",
-              "rank": 29,
-              "over": false
             }
           ]
         },
         {
           "keyword": "영등포역 족발",
-          "total": 510,
+          "total": 500,
           "pc": 70,
-          "mo": 440,
+          "mo": 430,
           "count": 95,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "2위",
+              "rank": 2,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "2위",
@@ -423,12 +429,6 @@
             },
             {
               "date": "11-26",
-              "raw": "2위",
-              "rank": 2,
-              "over": false
-            },
-            {
-              "date": "11-25",
               "raw": "2위",
               "rank": 2,
               "over": false
@@ -440,8 +440,14 @@
           "total": 660,
           "pc": 90,
           "mo": 570,
-          "count": 536,
+          "count": 543,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "6위",
+              "rank": 6,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "6위",
@@ -531,22 +537,22 @@
               "raw": "6위",
               "rank": 6,
               "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "6위",
-              "rank": 6,
-              "over": false
             }
           ]
         },
         {
           "keyword": "영등포역 맛집",
-          "total": 26920,
+          "total": 27020,
           "pc": 4520,
-          "mo": 22400,
-          "count": 5952,
+          "mo": 22500,
+          "count": 5953,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "26위",
+              "rank": 26,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "39위",
@@ -636,22 +642,22 @@
               "raw": "47위",
               "rank": 47,
               "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "37위",
-              "rank": 37,
-              "over": false
             }
           ]
         },
         {
           "keyword": "영등포 맛집",
-          "total": 40880,
-          "pc": 7380,
-          "mo": 33500,
-          "count": 32975,
+          "total": 41060,
+          "pc": 7360,
+          "mo": 33700,
+          "count": 32982,
           "days": [
+            {
+              "date": "12-11",
+              "raw": "131위",
+              "rank": 131,
+              "over": false
+            },
             {
               "date": "12-10",
               "raw": "217위",
@@ -740,12 +746,6 @@
               "date": "11-26",
               "raw": "258위",
               "rank": 258,
-              "over": false
-            },
-            {
-              "date": "11-25",
-              "raw": "213위",
-              "rank": 213,
               "over": false
             }
           ]
