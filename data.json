@@ -1,6 +1,6 @@
 {
   "title": "족발신선생 순위 보고",
-  "updatedAt": "2026-12-31T05:56:55.396Z",
+  "updatedAt": "2026-12-31T06:57:43.435Z",
   "stores": [
     {
       "name": "족발신선생 영등포점",
@@ -20,13 +20,13 @@
           "total": 2840,
           "pc": 390,
           "mo": 2450,
-          "count": 4284,
+          "count": 4289,
           "days": [
             {
               "date": "12-31",
-              "raw": "미수집",
-              "rank": null,
-              "over": false
+              "raw": "300+",
+              "rank": 300,
+              "over": true
             },
             {
               "date": "12-30",
